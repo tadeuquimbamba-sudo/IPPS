@@ -1,57 +1,55 @@
-# IPPS — Instituto Politécnico Privado Sócrates
+# IPPS-ME: Sistema de Notas (PWA)
 
-Aplicação web de consulta do **Instituto Politécnico Privado Sócrates (IPPS)**, em Malanje, Angola. O aluno pesquisa o seu curso e a sua turma e consulta cursos, horários, horários das provas, requerimentos, professores e regulamentos.
+Aplicação do Instituto Politécnico Privado Sócrates, Malanje, para os alunos registarem e consultarem as suas notas no próprio aparelho. Funciona no telemóvel, pode ser instalada como app e continua a abrir sem Internet depois da primeira visita.
 
-Desenvolvida pela **Casi Art Soluções**.
+## Ficheiros
 
----
+- `index.html` - aplicação principal.
+- `alunos.json` - relação nominal (turmas e nomes dos alunos). Para atualizar as turmas, edita só este ficheiro.
+- `manifest.webmanifest` - nome, cores, modo de apresentação e ícones PWA.
+- `sw.js` - Service Worker com cache da aplicação e fallback offline.
+- `atualizar_versao.py` - atualiza a versão do cache. Deve ser executado antes de cada publicação.
+- `robots.txt` - pede aos motores de pesquisa que não indexem o site.
+- `ips-logo.png` - logótipo do IPPS.
+- `dev.jpg` - fotografia usada na secção Desenvolvedor.
+- `icon-192.png`, `icon-512.png` - ícones da aplicação.
+- `icon-maskable-512.png` - ícone adaptável para launchers Android (fundo branco a cobrir todo o quadrado).
+- `favicon-32.png` - símbolo do IPPS para os separadores do navegador.
 
-## 🌐 Site em produção
+## Publicação no Netlify
 
-[ipps-me.netlify.app](https://ipps-me.netlify.app)
+1. Executar `python3 atualizar_versao.py` (isto garante que os alunos recebem a versão nova, incluindo `alunos.json`).
+2. Extrair o ZIP.
+3. Carregar **todo o conteúdo desta pasta** para o deploy do Netlify (não apenas o `index.html`).
+4. Confirmar que o site abre por HTTPS.
+5. Abrir o endereço no Chrome Android e usar o botão **Instalar app** quando aparecer. Se não aparecer, abrir o menu do Chrome e escolher “Instalar app” ou “Adicionar ao ecrã inicial”.
 
----
+Todos os ficheiros devem permanecer na mesma raiz.
 
-## 📁 Estrutura do repositório
+## Atualizar a relação nominal
 
-A aplicação é uma página única (`index.html`, com estilos, scripts e imagens embutidos) e funciona como aplicação instalável (PWA), com cópia para uso sem internet.
+1. Editar `alunos.json` (formato: curso → período → classe → turma → lista de nomes).
+2. Executar `python3 atualizar_versao.py`.
+3. Publicar de novo no Netlify.
 
-| Ficheiro | Função |
-|---|---|
-| `index.html` | A aplicação (página inicial, obrigatória, com este nome exacto) |
-| `sw.js` | Service worker: abre a versão mais recente quando há internet e a última guardada quando não há |
-| `ads.txt` | Autorização do Google AdSense (tem de estar na raiz do site) |
-| `privacidade.html` | Política de Privacidade |
-| `termos.html` | Termos de Utilização |
-| `manifest.webmanifest` | Dados da aplicação instalável |
-| `icon-192.png` | Ícone da aplicação |
-| `icon-512.png` | Ícone da aplicação (grande) |
-| `icon-maskable-512.png` | Ícone da aplicação (adaptável ao ecrã) |
+## Funcionamento offline e dados
 
-⚠️ **Importante:** todos estes ficheiros têm de estar juntos, na mesma pasta, com estes nomes exactos. O `sw.js` guarda a lista completa para uso sem internet, e se faltar algum ficheiro a instalação da aplicação falha. Os ficheiros `privacidade.html`, `termos.html`, `manifest.webmanifest` e os três ícones fazem parte do projecto original e têm de ser copiados para esta pasta antes de publicar.
+- A primeira abertura e a instalação exigem Internet. Depois, o Service Worker guarda a aplicação e a relação nominal para uso sem ligação.
+- As notas ficam guardadas no armazenamento local do navegador/dispositivo. Não são sincronizadas entre aparelhos nem enviadas para qualquer servidor ou base de dados.
+- Usar **Exportar cópia** regularmente e guardar o ficheiro JSON num local seguro. A aplicação lembra o aluno quando passam mais de 14 dias sem uma cópia.
+- A importação só aceita ficheiros JSON gerados pela própria aplicação.
+- A aplicação usa a fonte Times New Roman. Se o telemóvel não a tiver, usa a fonte com serifa do sistema.
 
----
+## Privacidade
 
-## ✏️ Como actualizar o site
+- O site não tem publicidade nem scripts de terceiros de anúncios.
+- O site está marcado para não ser indexado pelos motores de pesquisa (`noindex` e `robots.txt`).
+- A relação nominal só é mostrada turma a turma, através da navegação do curso, período, classe e turma.
 
-1. Editar o `index.html` (ou outro ficheiro necessário).
-2. Em `sw.js`, aumentar o número da versão do cache (por exemplo, de `ipps-v3` para `ipps-v4`), para que os telemóveis guardem a cópia nova.
-3. Fazer commit e push para este repositório (ou carregar a pasta completa no Netlify).
-4. No Netlify, confirmar que o deploy incluiu **todos os ficheiros** da tabela acima.
+## Facebook
 
-Ao publicar à mão no Netlify, carregue sempre a **pasta inteira**. Carregar só um ficheiro apaga os restantes.
+A área “Desenvolvedor → Redes sociais” mantém o atalho para a página Facebook da Casi Art Soluções.
 
----
+## Verificação
 
-## 💰 Anúncios (Google AdSense)
-
-O script do AdSense está no `<head>` do `index.html`, e o `ads.txt` está na raiz do site. O endereço `ipps-me.netlify.app` tem de estar adicionado e aprovado no painel do AdSense para os anúncios aparecerem.
-
----
-
-## 📞 Desenvolvimento
-
-**Casi Art Soluções** — Malanje, Angola
-- **E-mail:** casiartsolucoes.ao@gmail.com
-- **WhatsApp:** +244 950 077 447
-- **Site:** [casiartsolucoes-ao.netlify.app](https://casiartsolucoes-ao.netlify.app)
+Depois do deploy real no domínio Netlify, confirmar a instalação e o funcionamento offline com Chrome DevTools (Lighthouse) ou no Chrome Android.

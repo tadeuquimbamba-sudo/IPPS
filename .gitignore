@@ -1,0 +1,35 @@
+# ===== Sistema Operativo =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Editores / IDEs =====
+.vscode/
+.idea/
+*.swp
+*.swp.bak
+
+# ===== Ficheiros temporários =====
+*.tmp
+*.bak
+*~
+
+# ===== Node.js (caso venha a ser usado no futuro) =====
+node_modules/
+npm-debug.log
+package-lock.json
+
+# ===== Variáveis de ambiente / segredos =====
+.env
+.env.local
+*.key
+*.pem
+
+# ===== Backups locais =====
+*.zip
+*.rar
+/backup/
+/old/
+
+# ===== Netlify =====
+.netlify/
