@@ -1,6 +1,5 @@
-// IPPS - service worker. Rede primeiro: o site actualizado aparece sempre que há internet;
-// sem internet, abre a última versão guardada.
-const V = 'ipps-202612022351';
+// IPPS - service worker. Abre logo a versão guardada e atualiza em segundo plano.
+const V = 'ipps-202612030022';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'alunos.json', 'dev.jpg', 'ips-logo.png', 'og-image.png', 'favicon-32.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -21,18 +20,16 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (u.origin !== location.origin) return;
   if (r.mode === 'navigate') {
-    e.respondWith(
-      fetch(r)
-        .then(res => {
-          const a = res.clone(), b = res.clone();
-          caches.open(V).then(c => {
-            c.put(r, a);
-            if (u.pathname === '/' || u.pathname.endsWith('/index.html')) c.put('index.html', b);
-          });
-          return res;
-        })
-        .catch(() => caches.match(r).then(x => x || caches.match('index.html')))
-    );
+    // Abre logo a versão guardada e atualiza em segundo plano.
+    e.respondWith((async () => {
+      const net = fetch(r).then(res => {
+        if (res.ok) caches.open(V).then(c => c.put('index.html', res.clone()));
+        return res;
+      }).catch(() => null);
+      const cached = await caches.match('index.html');
+      if (cached) { e.waitUntil(net); return cached; }
+      return (await net) || (await caches.match(r)) || new Response('Sem ligação', { status: 503 });
+    })());
     return;
   }
   e.respondWith(

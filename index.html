@@ -291,6 +291,12 @@ input,select,textarea{background:rgba(255,255,255,.7)!important;-webkit-backdrop
 .fbic{background:rgba(255,255,255,.8);border-radius:12px}
 .bk{padding:12px 14px;margin:0 0 18px;font-size:.92rem;color:#081d46}
 button:hover{filter:brightness(1.03)}
+/* Vidro líquido nos cartões */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 22%,rgba(10,31,77,.28) 0,transparent 26%),radial-gradient(circle at 84% 18%,rgba(217,15,31,.22) 0,transparent 24%),radial-gradient(circle at 70% 78%,rgba(10,31,77,.26) 0,transparent 30%),radial-gradient(circle at 12% 88%,rgba(217,15,31,.16) 0,transparent 22%)}
+.card,.dvbn,.fbcard{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.18))!important;-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.08);backdrop-filter:blur(26px) saturate(190%) brightness(1.08);border:1px solid rgba(255,255,255,.7)!important;border-radius:26px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.4),0 12px 34px rgba(10,31,77,.16)!important}
+.card::after,.dvbn::after,.fbcard::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;pointer-events:none;border-radius:26px 26px 60% 60%/26px 26px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+.card:active,.dvbn:active,.fbcard:active{transform:scale(.985);transition:transform .12s}
+.card,.dvbn,.fbcard{transition:transform .2s,box-shadow .2s}
 .card .lb,.fbcard .lb,.card .ch{color:#0a1f4d!important}
 .dvbn b{color:#0a1f4d!important}.dvbn small{color:#c1121f!important}.dvbn em{color:#526585!important;font-style:normal}
 
@@ -305,6 +311,41 @@ button:hover{filter:brightness(1.03)}
 .star svg{width:40px;height:40px;fill:#c3cee0;stroke:#8fa0bd;stroke-width:.6}
 .star.on svg{fill:#f5b301;stroke:#c98a00}
 @media (max-width:480px){.fgrid{grid-template-columns:1fr}}
+/* Paleta dos cartões: vermelho rubro e azul escuro */
+.card .ic{background:linear-gradient(135deg,#d90f1f,#8a0a14)!important}
+.card:nth-child(even) .ic{background:linear-gradient(135deg,#0a1f4d,#16306b)!important}
+.card .ic svg{stroke:#fff}
+/* Botões DEV e Eu: azul quando não selecionados, vermelho quando selecionados */
+.devb,.eub{background:linear-gradient(135deg,#16306b,#0a1f4d)!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:0 6px 16px rgba(10,31,77,.28)!important;color:#fff!important}
+.devb svg,.eub svg{stroke:#fff}
+.devb span,.eub span,.devb small,.eub small{color:#fff!important}
+.devb[aria-current],.eub[aria-current]{background:linear-gradient(135deg,#d90f1f,#8a0a14)!important;box-shadow:0 6px 16px rgba(217,15,31,.35)!important}
+
+/* ===== Ajustes finais: Liquid Glass, cursos, Facebook e desempenho ===== */
+body{background-attachment:scroll!important}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card,.dvbn,.fbcard,.opt,header{-webkit-backdrop-filter:blur(14px) saturate(160%)!important;backdrop-filter:blur(14px) saturate(160%)!important}
+.fbic svg{width:34px;height:34px;filter:drop-shadow(0 4px 8px rgba(8,102,255,.45))}
+.opt{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(20,56,122,.84),rgba(8,25,64,.8))!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 30px rgba(8,25,64,.3)!important;padding:18px 20px 18px 92px!important;color:#fff!important;font-size:1.02rem}
+.opt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:70px;background:linear-gradient(135deg,#ff1226,#a50816);clip-path:polygon(0 0,100% 0,62% 100%,0 100%);opacity:.95}
+.opt,.opt *{color:#fff!important}
+.opt small{color:rgba(255,255,255,.75)!important}
+.opt:after{color:#fff!important}
+.opt:hover{background:linear-gradient(135deg,rgba(217,15,31,.5),rgba(10,31,77,.82))!important;border-color:rgba(255,255,255,.45)!important}
+/* Paleta dos cursos em vidro líquido, em todo o site */
+body{background-attachment:scroll!important;position:relative}
+body::before{position:absolute!important;inset:0!important;height:100%}
+.card,.dvbn,.fbcard{background:linear-gradient(135deg,rgba(20,56,122,.84),rgba(8,25,64,.80))!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 30px rgba(4,14,40,.35)!important}
+.card .ic,.fbcard .ic{background:linear-gradient(135deg,#ff1226,#a50816)!important}
+.card:nth-child(even) .ic{background:linear-gradient(135deg,#ff1226,#a50816)!important}
+.card .lb,.fbcard .lb,.card .ch{color:#fff!important}
+.dvbn b{color:#fff!important}.dvbn small{color:#ff6b78!important}.dvbn em{color:rgba(255,255,255,.78)!important;font-style:normal}
+.dvbn i{background:rgba(255,255,255,.18)!important}
+.card::after,.dvbn::after,.fbcard::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))!important}
+/* Ícone do Facebook: medalhão de vidro branco com o logótipo azul */
+.fbic{background:rgba(255,255,255,.92)!important;border-radius:50%!important;width:42px;height:42px;margin:0 6px 0 0!important;padding:0!important;clip-path:none!important;box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 #fff!important;display:flex;align-items:center;justify-content:center}
+.fbic svg{width:26px;height:26px;stroke:none}
+.fbcard .fbic{background:#fff!important}
 </style>
 </head>
 <body>
@@ -506,10 +547,10 @@ if(S.aba==="regulamento")return regulamento(m);
 fluxo(m,S.aba==="nominal",S.aba==="provas")}
 
 function inicio(m){
-const IC={"cap": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2.5 9 2.5 12 0v-5\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "doc": "<path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>", "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 3v4M16 3v4M3 10h18\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7z\"/>", "sh": "<path d=\"M5 3h9l3 3v6M5 3v18h7\"/><path d=\"M8 9h6M8 13h3\"/><path d=\"M17 14l4 1.5v3c0 2-2 3.2-4 4-2-.8-4-2-4-4v-3z\"/>"};
+const IC={"mea": "<path d=\"M3 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z\"/><path d=\"M21 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z\"/>", "star": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","cap": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2.5 9 2.5 12 0v-5\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "doc": "<path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>", "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 3v4M16 3v4M3 10h18\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7z\"/>", "sh": "<path d=\"M5 3h9l3 3v6M5 3v18h7\"/><path d=\"M8 9h6M8 13h3\"/><path d=\"M17 14l4 1.5v3c0 2-2 3.2-4 4-2-.8-4-2-4-4v-3z\"/>"};
 m.innerHTML=`<div class="cards" id="l"></div>`;
-[["cursos","Cursos","cap"],["horarios","Horários","clock"],["requerimentos","Requerimentos","doc"],["provas","Horários das Provas","cal"],["regulamento","Regulamentos","sh"]].forEach(([k,n,c])=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[c]}</svg></span><span class="lb">${n}</span><span class="ch">›</span>`;b.onclick=()=>go({aba:k});$('l').appendChild(b)});
-const bn=document.createElement('button');bn.className='dvbn';bn.type='button';bn.innerHTML=`<img src="${DEVFOTO}" alt="" width="44" height="44"><span><small>Desenvolvedor</small><b>André Baião Quimbamba</b><em>Conhece quem criou este app</em></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>`;bn.onclick=()=>go({aba:'dev'});m.appendChild(bn);const fb=document.createElement('a');fb.className='card fbcard';fb.href='https://www.facebook.com/profile.php?id=61596792135930';fb.target='_blank';fb.rel='noopener';fb.setAttribute('aria-label','Página oficial do IPPS no Facebook');fb.innerHTML='<span class="ic fbic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877f2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg></span><span class="lb">Facebook do IPPS</span><span class="ch">›</span>';m.appendChild(fb);
+[["cursos","Cursos","cap"],["horarios","Horários","clock"],["requerimentos","Requerimentos","doc"],["provas","Horários das Provas","cal"],["regulamento","Regulamentos","sh"],["denuncia","MEA Uíge","mea"],["avaliacao","Avaliação","star"]].forEach(([k,n,c])=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[c]}</svg></span><span class="lb">${n}</span><span class="ch">›</span>`;b.onclick=()=>go({aba:k});$('l').appendChild(b)});
+const bn=document.createElement('button');bn.className='dvbn';bn.type='button';bn.innerHTML=`<img src="${DEVFOTO}" alt="" width="44" height="44"><span><small>Desenvolvedor</small><b>André Baião Quimbamba</b><em>Conhece quem criou este app</em></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>`;bn.onclick=()=>go({aba:'dev'});m.appendChild(bn);const fb=document.createElement('a');fb.className='card fbcard';fb.href='https://www.facebook.com/profile.php?id=61596792135930';fb.target='_blank';fb.rel='noopener';fb.setAttribute('aria-label','Página oficial do IPPS no Facebook');fb.innerHTML='<span class="ic fbic"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b9bff"/><stop offset="1" stop-color="#0866ff"/></linearGradient><linearGradient id="fbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="12" cy="12" r="11.2" fill="url(#fbg)"/><path d="M1.6 12a10.4 10.4 0 0 1 20.8 0 10.4 10.4 0 0 1-20.8 0z" fill="none"/><ellipse cx="12" cy="6.4" rx="8.2" ry="4.6" fill="url(#fbs)"/><g transform="translate(12 12) scale(.66) translate(-12.5 -14.3)"><path fill="#fff" d="M16.67 15.47L17.2 12h-3.33V9.75c0-.99.46-1.94 1.97-1.94h1.52V4.86s-1.4-.24-2.73-.24c-2.78 0-4.6 1.69-4.6 4.73V12H7.94v3.47h3.09V24h3.9v-8.53z"/></g></svg></span><span class="lb">Facebook do IPPS</span><span class="ch">›</span>';$('l').appendChild(fb);
 }
 
 
@@ -840,7 +881,8 @@ $('devb').onclick=()=>go({aba:S.aba==='dev'?'inicio':'dev'});
 $('lupa').onclick=()=>{go({aba:'inicio'});const q=$('gq');if(q)q.focus()};
 $('home').onclick=()=>go({aba:"inicio"});
 $('home').onkeydown=e=>{if(e.key==="Enter")go({aba:"inicio"})};
-fetch('./alunos.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{NOMINAL=(j&&typeof j==='object')?j:{};render()});
+render();
+fetch('./alunos.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{NOMINAL=(j&&typeof j==='object')?j:{};if(S.aba!=='inicio')render()});
 </script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
