@@ -1,6 +1,6 @@
 // IPPS - service worker. Abre logo a versão guardada e atualiza em segundo plano.
-const V = 'ipps-202612030022';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'alunos.json', 'dev.jpg', 'ips-logo.png', 'og-image.png', 'favicon-32.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const V = 'ipps-202612102157';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'alunos.json', 'dev.jpg', 'ips-logo.webp', 'og-image.jpg', 'favicon-32.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(() => self.skipWaiting()));

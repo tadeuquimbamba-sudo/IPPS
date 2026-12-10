@@ -20,7 +20,6 @@ A aplicação é uma página única (`index.html`, com estilos, scripts e imagen
 |---|---|
 | `index.html` | A aplicação (página inicial, obrigatória, com este nome exacto) |
 | `sw.js` | Service worker: abre a versão mais recente quando há internet e a última guardada quando não há |
-| `ads.txt` | Autorização do Google AdSense (tem de estar na raiz do site) |
 | `privacidade.html` | Política de Privacidade |
 | `termos.html` | Termos de Utilização |
 | `manifest.webmanifest` | Dados da aplicação instalável |
@@ -40,12 +39,6 @@ A aplicação é uma página única (`index.html`, com estilos, scripts e imagen
 4. No Netlify, confirmar que o deploy incluiu **todos os ficheiros** da tabela acima.
 
 Ao publicar à mão no Netlify, carregue sempre a **pasta inteira**. Carregar só um ficheiro apaga os restantes.
-
----
-
-## 💰 Anúncios (Google AdSense)
-
-O script do AdSense está no `<head>` do `index.html`, e o `ads.txt` está na raiz do site. O endereço `ipps-me.netlify.app` tem de estar adicionado e aprovado no painel do AdSense para os anúncios aparecerem.
 
 ---
 
